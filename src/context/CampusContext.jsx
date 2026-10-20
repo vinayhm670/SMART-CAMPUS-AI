@@ -19,6 +19,32 @@ const CampusContext = createContext();
 export const CampusProvider = ({ children }) => {
   const [currentRole, setCurrentRole] = useState(ROLES.STUDENT);
   const [language, setLanguage] = useState('en'); // 'en', 'hi', 'kn'
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('smartCampusTheme');
+      if (saved) return saved === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (darkMode) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('smartCampusTheme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('smartCampusTheme', 'light');
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, [darkMode]);
+
+  const toggleDarkMode = () => setDarkMode(prev => !prev);
+
   const [tickets, setTickets] = useState(INITIAL_TICKETS);
   const [facilities, setFacilities] = useState(CAMPUS_FACILITIES);
   const [libraryBooks, setLibraryBooks] = useState(LIBRARY_BOOKS);
@@ -323,6 +349,9 @@ export const CampusProvider = ({ children }) => {
   return (
     <CampusContext.Provider
       value={{
+        darkMode,
+        setDarkMode,
+        toggleDarkMode,
         currentRole,
         setCurrentRole,
         currentUser,

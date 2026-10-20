@@ -13,11 +13,15 @@ import {
   X,
   CheckCircle2,
   ShieldAlert,
-  ArrowRight
+  ArrowRight,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export const Navbar = () => {
   const {
+    darkMode,
+    toggleDarkMode,
     currentRole,
     setCurrentRole,
     currentUser,
@@ -54,7 +58,7 @@ export const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FBF7F0]/95 backdrop-blur-md border-b border-[#F3E8D2] shadow-sm">
+    <header className="sticky top-0 z-40 bg-[#FBF7F0]/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-[#F3E8D2] dark:border-slate-800 shadow-sm transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Brand Identity */}
@@ -64,14 +68,14 @@ export const Navbar = () => {
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
-                <span className="font-display font-extrabold text-xl text-[#722F37] tracking-tight">
+                <span className="font-display font-extrabold text-xl text-[#722F37] dark:text-[#F3E8D2] tracking-tight">
                   SMART AI CAMPUS
                 </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#722F37]/10 text-[#722F37]">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#722F37]/10 dark:bg-amber-400/20 text-[#722F37] dark:text-amber-300">
                   PRO
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-[#766C66] tracking-wide hidden sm:block">
+              <p className="text-[11px] font-medium text-[#766C66] dark:text-slate-400 tracking-wide hidden sm:block">
                 One Smart Campus. Every Student Supported.
               </p>
             </div>
@@ -88,7 +92,7 @@ export const Navbar = () => {
                   className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
                     isActive
                       ? 'bg-[#722F37] text-white shadow-sm'
-                      : 'text-[#292524] hover:bg-[#F3E8D2] hover:text-[#722F37]'
+                      : 'text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 hover:text-[#722F37] dark:hover:text-white'
                   }`}
                 >
                   {link.name}
@@ -98,17 +102,17 @@ export const Navbar = () => {
           </nav>
 
           {/* Actions & Utilities */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5">
             {/* CampusMate AI Quick Launch Button with Voice indicator */}
             <button
               onClick={() => {
                 setIsAssistantOpen(true);
                 setIsVoiceMode(false);
               }}
-              className="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-[#F3E8D2] text-[#722F37] hover:bg-[#E2D2B5] transition-all font-semibold text-xs sm:text-sm border border-[#722F37]/20 shadow-xs"
+              className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-[#F3E8D2] dark:bg-slate-800 text-[#722F37] dark:text-amber-300 hover:bg-[#E2D2B5] dark:hover:bg-slate-700 transition-all font-semibold text-xs sm:text-sm border border-[#722F37]/20 dark:border-slate-700 shadow-xs"
               title="Open CampusMate AI Assistant"
             >
-              <Sparkles className="w-4 h-4 text-[#722F37] animate-pulse" />
+              <Sparkles className="w-4 h-4 text-[#722F37] dark:text-amber-300 animate-pulse" />
               <span className="hidden lg:inline">CampusMate AI</span>
               <span
                 onClick={(e) => {
@@ -116,26 +120,40 @@ export const Navbar = () => {
                   setIsAssistantOpen(true);
                   setIsVoiceMode(true);
                 }}
-                className="p-1 rounded-full bg-[#722F37] text-white hover:bg-[#4A1F27]"
+                className="p-1 rounded-full bg-[#722F37] dark:bg-amber-400 text-white dark:text-slate-900 hover:bg-[#4A1F27]"
                 title="Start Voice Assistant"
               >
                 <Mic className="w-3 h-3" />
               </span>
             </button>
 
+            {/* Dark / Light Mode Toggle Button */}
+            <button
+              onClick={toggleDarkMode}
+              className="p-2 sm:p-2.5 rounded-xl text-[#292524] dark:text-[#F3E8D2] hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-all duration-200 border border-transparent hover:border-[#722F37]/20 flex items-center justify-center group"
+              title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              aria-label="Toggle theme"
+            >
+              {darkMode ? (
+                <Sun className="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform" />
+              ) : (
+                <Moon className="w-5 h-5 text-[#722F37] group-hover:-rotate-12 transition-transform" />
+              )}
+            </button>
+
             {/* Language Switcher */}
             <div className="relative">
               <button
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="p-2 rounded-xl text-[#292524] hover:bg-[#F3E8D2] transition-colors flex items-center space-x-1 text-xs font-semibold"
+                className="p-2 rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-colors flex items-center space-x-1 text-xs font-semibold"
                 title="Change Language"
               >
-                <Globe className="w-4 h-4 text-[#722F37]" />
+                <Globe className="w-4 h-4 text-[#722F37] dark:text-amber-300" />
                 <span className="uppercase text-[11px]">{language}</span>
               </button>
 
               {langDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-[#F3E8D2] py-2 z-50">
+                <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-[#1E293B] rounded-xl shadow-xl border border-[#F3E8D2] dark:border-slate-700 py-2 z-50">
                   {[
                     { code: 'en', label: 'English' },
                     { code: 'hi', label: 'हिन्दी (Hindi)' },
@@ -147,12 +165,12 @@ export const Navbar = () => {
                         setLanguage(l.code);
                         setLangDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-[#F3E8D2] flex items-center justify-between ${
-                        language === l.code ? 'font-bold text-[#722F37] bg-[#F3E8D2]/40' : 'text-[#292524]'
+                      className={`w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-[#F3E8D2] dark:hover:bg-slate-700 flex items-center justify-between ${
+                        language === l.code ? 'font-bold text-[#722F37] dark:text-amber-300 bg-[#F3E8D2]/40 dark:bg-slate-800' : 'text-[#292524] dark:text-slate-200'
                       }`}
                     >
                       <span>{l.label}</span>
-                      {language === l.code && <CheckCircle2 className="w-3.5 h-3.5 text-[#722F37]" />}
+                      {language === l.code && <CheckCircle2 className="w-3.5 h-3.5 text-[#722F37] dark:text-amber-300" />}
                     </button>
                   ))}
                 </div>
@@ -166,10 +184,10 @@ export const Navbar = () => {
                   setNotifDropdownOpen(!notifDropdownOpen);
                   if (!notifDropdownOpen) markNotificationsRead();
                 }}
-                className="relative p-2.5 rounded-xl text-[#292524] hover:bg-[#F3E8D2] transition-colors"
+                className="relative p-2.5 rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-colors"
                 title="Notifications"
               >
-                <Bell className="w-5 h-5 text-[#292524]" />
+                <Bell className="w-5 h-5 text-[#292524] dark:text-slate-200" />
                 {unreadCount > 0 && (
                   <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#B83232] text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
                     {unreadCount}
@@ -178,21 +196,21 @@ export const Navbar = () => {
               </button>
 
               {notifDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-[#F3E8D2] p-4 z-50">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#F3E8D2]">
-                    <span className="font-display font-bold text-sm text-[#722F37]">Campus Notifications</span>
-                    <span className="text-[11px] font-semibold text-[#766C66] bg-[#F3E8D2] px-2 py-0.5 rounded-full">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#F3E8D2] dark:border-slate-700 p-4 z-50">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#F3E8D2] dark:border-slate-700">
+                    <span className="font-display font-bold text-sm text-[#722F37] dark:text-[#F3E8D2]">Campus Notifications</span>
+                    <span className="text-[11px] font-semibold text-[#766C66] dark:text-slate-300 bg-[#F3E8D2] dark:bg-slate-800 px-2 py-0.5 rounded-full">
                       {notifications.length} Total
                     </span>
                   </div>
-                  <div className="divide-y divide-[#F3E8D2]/60 max-h-72 overflow-y-auto mt-2">
+                  <div className="divide-y divide-[#F3E8D2]/60 dark:divide-slate-700 max-h-72 overflow-y-auto mt-2">
                     {notifications.map(n => (
-                      <div key={n.id} className="py-2.5 px-1 hover:bg-[#FBF7F0] rounded-lg transition-colors">
+                      <div key={n.id} className="py-2.5 px-1 hover:bg-[#FBF7F0] dark:hover:bg-slate-800/60 rounded-lg transition-colors">
                         <div className="flex items-start justify-between">
-                          <p className="text-xs font-bold text-[#292524]">{n.title}</p>
-                          <span className="text-[10px] text-[#766C66] whitespace-nowrap ml-2">{n.time}</span>
+                          <p className="text-xs font-bold text-[#292524] dark:text-slate-100">{n.title}</p>
+                          <span className="text-[10px] text-[#766C66] dark:text-slate-400 whitespace-nowrap ml-2">{n.time}</span>
                         </div>
-                        <p className="text-xs text-[#766C66] mt-0.5 leading-relaxed">{n.message}</p>
+                        <p className="text-xs text-[#766C66] dark:text-slate-300 mt-0.5 leading-relaxed">{n.message}</p>
                       </div>
                     ))}
                   </div>
@@ -204,25 +222,25 @@ export const Navbar = () => {
             <div className="relative">
               <button
                 onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
-                className="flex items-center space-x-2 pl-2.5 pr-3 py-1.5 rounded-xl border border-[#F3E8D2] bg-white hover:border-[#722F37] transition-all shadow-xs"
+                className="flex items-center space-x-2 pl-2.5 pr-3 py-1.5 rounded-xl border border-[#F3E8D2] dark:border-slate-700 bg-white dark:bg-[#1E293B] hover:border-[#722F37] transition-all shadow-xs"
               >
                 <div className="w-7 h-7 rounded-lg bg-[#722F37] text-white flex items-center justify-center text-xs font-bold">
                   {roleLabels[currentRole]?.icon}
                 </div>
                 <div className="text-left hidden sm:block">
-                  <div className="text-xs font-bold text-[#292524] leading-tight">
+                  <div className="text-xs font-bold text-[#292524] dark:text-slate-200 leading-tight">
                     {roleLabels[currentRole]?.title}
                   </div>
-                  <div className="text-[10px] text-[#766C66]">
+                  <div className="text-[10px] text-[#766C66] dark:text-slate-400">
                     {roleLabels[currentRole]?.sub}
                   </div>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-[#766C66]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#766C66] dark:text-slate-400" />
               </button>
 
               {roleDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-[#F3E8D2] p-2 z-50">
-                  <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-[#766C66]">
+                <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#F3E8D2] dark:border-slate-700 p-2 z-50">
+                  <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-[#766C66] dark:text-slate-400">
                     Switch Perspective
                   </div>
                   {Object.entries(roleLabels).map(([roleKey, details]) => (
@@ -235,13 +253,13 @@ export const Navbar = () => {
                       className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
                         currentRole === roleKey
                           ? 'bg-[#722F37] text-white'
-                          : 'hover:bg-[#F3E8D2]/60 text-[#292524]'
+                          : 'hover:bg-[#F3E8D2]/60 dark:hover:bg-slate-800 text-[#292524] dark:text-slate-200'
                       }`}
                     >
                       <span className="text-lg">{details.icon}</span>
                       <div>
                         <div className="text-xs font-bold">{details.title}</div>
-                        <div className={`text-[10px] ${currentRole === roleKey ? 'text-[#F3E8D2]' : 'text-[#766C66]'}`}>
+                        <div className={`text-[10px] ${currentRole === roleKey ? 'text-[#F3E8D2]' : 'text-[#766C66] dark:text-slate-400'}`}>
                           {details.sub}
                         </div>
                       </div>
@@ -254,7 +272,7 @@ export const Navbar = () => {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden rounded-xl text-[#292524] hover:bg-[#F3E8D2]"
+              className="p-2 md:hidden rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -263,17 +281,27 @@ export const Navbar = () => {
 
         {/* Mobile Dropdown Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-[#F3E8D2] space-y-2">
+          <div className="md:hidden py-4 border-t border-[#F3E8D2] dark:border-slate-800 space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#292524] hover:bg-[#722F37] hover:text-white"
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#292524] dark:text-slate-200 hover:bg-[#722F37] hover:text-white"
               >
                 {link.name}
               </Link>
             ))}
+            <div className="pt-2 border-t border-[#F3E8D2] dark:border-slate-800 flex items-center justify-between px-4">
+              <span className="text-xs font-semibold text-[#766C66] dark:text-slate-400">Appearance</span>
+              <button
+                onClick={toggleDarkMode}
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#F3E8D2] dark:bg-slate-800 text-xs font-semibold text-[#722F37] dark:text-amber-300"
+              >
+                {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#722F37]" />}
+                <span>{darkMode ? "Light Mode" : "Dark Mode"}</span>
+              </button>
+            </div>
           </div>
         )}
       </div>

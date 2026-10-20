@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { CampusProvider } from './context/CampusContext';
 import { Navbar } from './components/Navbar';
+import { EmergencyBroadcastBanner } from './components/EmergencyBroadcastBanner';
 import { Footer } from './components/Footer';
 import { CampusMateModal } from './components/CampusMateModal';
 import { LandingPage } from './pages/LandingPage';
@@ -14,9 +15,12 @@ function App() {
   return (
     <CampusProvider>
       <Router>
-        <div className="min-h-screen flex flex-col bg-[#FBF7F0] text-[#292524] selection:bg-[#722F37] selection:text-white">
+        <div className="min-h-screen flex flex-col bg-[#FBF7F0] dark:bg-[#0A0F1D] text-[#292524] dark:text-[#FAF6EE] selection:bg-[#722F37] selection:text-white transition-colors duration-200 overflow-x-hidden w-full max-w-full">
           {/* Main Top Navigation with Language & Role Switcher */}
           <Navbar />
+
+          {/* Real-time Emergency Broadcast Alert Bar (with audio siren notification) */}
+          <EmergencyBroadcastBanner />
 
           {/* Main Route Content */}
           <main className="flex-1">

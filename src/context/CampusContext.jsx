@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { soundEffects } from '../utils/soundEffects';
 import {
   CURRENT_USERS,
   ROLES,
@@ -19,6 +20,7 @@ const CampusContext = createContext();
 export const CampusProvider = ({ children }) => {
   const [currentRole, setCurrentRole] = useState(ROLES.STUDENT);
   const [language, setLanguage] = useState('en'); // 'en', 'hi', 'kn'
+  const [activeBroadcast, setActiveBroadcast] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     try {
       const saved = localStorage.getItem('smartCampusTheme');
@@ -346,12 +348,49 @@ export const CampusProvider = ({ children }) => {
     }
   };
 
+  // Administrator Emergency Broadcast & Siren System
+  const broadcastEmergencyNotice = ({ title, message, severity = 'emergency', playSiren = true }) => {
+    const notice = {
+      id: `BC-${Date.now()}`,
+      title,
+      message,
+      severity,
+      time: 'Just now'
+    };
+    setActiveBroadcast(notice);
+
+    if (playSiren && severity === 'emergency') {
+      soundEffects.playEmergencySiren();
+    } else {
+      soundEffects.playNotificationChime();
+    }
+
+    setNotifications(prev => [
+      {
+        id: `NOTIF-${Date.now()}`,
+        title: `🚨 ${title}`,
+        message,
+        time: 'Just now',
+        read: false,
+        type: 'emergency'
+      },
+      ...prev
+    ]);
+
+    return true;
+  };
+
+  const dismissBroadcast = () => setActiveBroadcast(null);
+
   return (
     <CampusContext.Provider
       value={{
         darkMode,
         setDarkMode,
         toggleDarkMode,
+        activeBroadcast,
+        broadcastEmergencyNotice,
+        dismissBroadcast,
         currentRole,
         setCurrentRole,
         currentUser,

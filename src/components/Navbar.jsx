@@ -60,22 +60,22 @@ export const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 bg-[#FBF7F0]/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-[#F3E8D2] dark:border-slate-800 shadow-sm transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo & Brand Identity */}
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#722F37] to-[#4A1F27] flex items-center justify-center text-white shadow-md shadow-[#722F37]/20 transition-transform group-hover:scale-105">
-              <GraduationCap className="w-6 h-6 text-[#F3E8D2]" />
+          <Link to="/" className="flex items-center space-x-2 sm:space-x-3 group min-w-0">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#722F37] to-[#4A1F27] flex items-center justify-center text-white shadow-md shadow-[#722F37]/20 transition-transform group-hover:scale-105 shrink-0">
+              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-[#F3E8D2]" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center space-x-1.5">
-                <span className="font-display font-extrabold text-xl text-[#722F37] dark:text-[#F3E8D2] tracking-tight">
+                <span className="font-display font-extrabold text-sm sm:text-xl text-[#722F37] dark:text-[#F3E8D2] tracking-tight truncate">
                   SMART AI CAMPUS
                 </span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#722F37]/10 dark:bg-amber-400/20 text-[#722F37] dark:text-amber-300">
+                <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#722F37]/10 dark:bg-amber-400/20 text-[#722F37] dark:text-amber-300">
                   PRO
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-[#766C66] dark:text-slate-400 tracking-wide hidden sm:block">
+              <p className="text-[10px] sm:text-[11px] font-medium text-[#766C66] dark:text-slate-400 tracking-wide hidden sm:block truncate">
                 One Smart Campus. Every Student Supported.
               </p>
             </div>
@@ -102,18 +102,18 @@ export const Navbar = () => {
           </nav>
 
           {/* Actions & Utilities */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2.5">
-            {/* CampusMate AI Quick Launch Button with Voice indicator */}
+          <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
+            {/* Desktop Only: CampusMate AI Quick Launch Button */}
             <button
               onClick={() => {
                 setIsAssistantOpen(true);
                 setIsVoiceMode(false);
               }}
-              className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-[#F3E8D2] dark:bg-slate-800 text-[#722F37] dark:text-amber-300 hover:bg-[#E2D2B5] dark:hover:bg-slate-700 transition-all font-semibold text-xs sm:text-sm border border-[#722F37]/20 dark:border-slate-700 shadow-xs"
+              className="hidden lg:flex items-center space-x-2 px-3 py-2 rounded-xl bg-[#F3E8D2] dark:bg-slate-800 text-[#722F37] dark:text-amber-300 hover:bg-[#E2D2B5] dark:hover:bg-slate-700 transition-all font-semibold text-xs sm:text-sm border border-[#722F37]/20 dark:border-slate-700 shadow-xs"
               title="Open CampusMate AI Assistant"
             >
               <Sparkles className="w-4 h-4 text-[#722F37] dark:text-amber-300 animate-pulse" />
-              <span className="hidden lg:inline">CampusMate AI</span>
+              <span>CampusMate AI</span>
               <span
                 onClick={(e) => {
                   e.stopPropagation();
@@ -127,22 +127,22 @@ export const Navbar = () => {
               </span>
             </button>
 
-            {/* Dark / Light Mode Toggle Button */}
+            {/* Dark / Light Mode Toggle Button (ALWAYS PROMINENTLY VISIBLE on Mobile & Desktop) */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 sm:p-2.5 rounded-xl text-[#292524] dark:text-[#F3E8D2] hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-all duration-200 border border-transparent hover:border-[#722F37]/20 flex items-center justify-center group"
+              className="p-2 sm:p-2.5 rounded-xl bg-[#F3E8D2]/60 dark:bg-slate-800 text-[#722F37] dark:text-amber-300 border border-[#722F37]/20 dark:border-slate-700 hover:scale-105 active:scale-95 transition-all shadow-xs flex items-center justify-center shrink-0"
               title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label="Toggle theme"
             >
               {darkMode ? (
-                <Sun className="w-5 h-5 text-amber-400 group-hover:rotate-45 transition-transform" />
+                <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 group-hover:rotate-45 transition-transform" />
               ) : (
-                <Moon className="w-5 h-5 text-[#722F37] group-hover:-rotate-12 transition-transform" />
+                <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-[#722F37] group-hover:-rotate-12 transition-transform" />
               )}
             </button>
 
-            {/* Language Switcher */}
-            <div className="relative">
+            {/* Desktop Only: Language Switcher */}
+            <div className="relative hidden md:block">
               <button
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
                 className="p-2 rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-colors flex items-center space-x-1 text-xs font-semibold"
@@ -177,26 +177,27 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Notification Bell */}
+            {/* Notification Bell (Visible on Mobile and Desktop) */}
             <div className="relative">
               <button
                 onClick={() => {
                   setNotifDropdownOpen(!notifDropdownOpen);
                   if (!notifDropdownOpen) markNotificationsRead();
                 }}
-                className="relative p-2.5 rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-colors"
+                className="p-2 sm:p-2.5 rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 transition-colors shrink-0"
                 title="Notifications"
+                aria-label="Notifications"
               >
-                <Bell className="w-5 h-5 text-[#292524] dark:text-slate-200" />
+                <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-[#292524] dark:text-slate-200" />
                 {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#B83232] text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
+                  <span className="absolute top-1 right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#B83232] text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center animate-pulse">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#F3E8D2] dark:border-slate-700 p-4 z-50">
+                <div className="absolute right-0 mt-2 w-72 sm:w-96 bg-white dark:bg-[#1E293B] rounded-2xl shadow-2xl border border-[#F3E8D2] dark:border-slate-700 p-4 z-50">
                   <div className="flex items-center justify-between pb-3 border-b border-[#F3E8D2] dark:border-slate-700">
                     <span className="font-display font-bold text-sm text-[#722F37] dark:text-[#F3E8D2]">Campus Notifications</span>
                     <span className="text-[11px] font-semibold text-[#766C66] dark:text-slate-300 bg-[#F3E8D2] dark:bg-slate-800 px-2 py-0.5 rounded-full">
@@ -218,8 +219,8 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Role Switcher Dropdown */}
-            <div className="relative">
+            {/* Desktop Only: Role Switcher Dropdown */}
+            <div className="relative hidden md:block">
               <button
                 onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
                 className="flex items-center space-x-2 pl-2.5 pr-3 py-1.5 rounded-xl border border-[#F3E8D2] dark:border-slate-700 bg-white dark:bg-[#1E293B] hover:border-[#722F37] transition-all shadow-xs"
@@ -269,34 +270,113 @@ export const Navbar = () => {
               )}
             </div>
 
-            {/* Mobile menu button */}
+            {/* Mobile menu hamburger button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 md:hidden rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800"
+              className="p-2 md:hidden rounded-xl text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800 shrink-0"
+              aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Nav */}
+        {/* Mobile Dropdown Nav Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-[#F3E8D2] dark:border-slate-800 space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#292524] dark:text-slate-200 hover:bg-[#722F37] hover:text-white"
+          <div className="md:hidden py-4 border-t border-[#F3E8D2] dark:border-slate-800 space-y-4 max-h-[80vh] overflow-y-auto">
+            {/* Navigation Links */}
+            <div className="space-y-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                    location.pathname === link.path
+                      ? 'bg-[#722F37] text-white'
+                      : 'text-[#292524] dark:text-slate-200 hover:bg-[#F3E8D2] dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            {/* CampusMate AI Quick Launch for Mobile */}
+            <div className="px-2">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setIsAssistantOpen(true);
+                }}
+                className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#722F37] to-[#4A1F27] text-white font-bold text-sm shadow-md"
               >
-                {link.name}
-              </Link>
-            ))}
-            <div className="pt-2 border-t border-[#F3E8D2] dark:border-slate-800 flex items-center justify-between px-4">
-              <span className="text-xs font-semibold text-[#766C66] dark:text-slate-400">Appearance</span>
+                <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
+                <span>Open CampusMate AI Assistant</span>
+              </button>
+            </div>
+
+            {/* Role Switcher in Mobile Drawer */}
+            <div className="pt-3 border-t border-[#F3E8D2] dark:border-slate-800 px-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#766C66] dark:text-slate-400 mb-2 px-2">
+                Active Role Perspective:
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {Object.entries(roleLabels).map(([roleKey, details]) => (
+                  <button
+                    key={roleKey}
+                    onClick={() => {
+                      setCurrentRole(roleKey);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`flex items-center space-x-2 p-2.5 rounded-xl text-left text-xs font-bold border transition-colors ${
+                      currentRole === roleKey
+                        ? 'bg-[#722F37] text-white border-[#722F37]'
+                        : 'bg-white dark:bg-slate-800 text-[#292524] dark:text-slate-200 border-[#F3E8D2] dark:border-slate-700'
+                    }`}
+                  >
+                    <span className="text-base">{details.icon}</span>
+                    <span className="truncate">{details.title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Language Switcher in Mobile Drawer */}
+            <div className="pt-3 border-t border-[#F3E8D2] dark:border-slate-800 px-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#766C66] dark:text-slate-400 mb-2 px-2">
+                Language / भाषा / ಭಾಷೆ:
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { code: 'en', label: 'English' },
+                  { code: 'hi', label: 'हिन्दी' },
+                  { code: 'kn', label: 'ಕನ್ನಡ' }
+                ].map(l => (
+                  <button
+                    key={l.code}
+                    onClick={() => {
+                      setLanguage(l.code);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`p-2 rounded-xl text-xs font-bold text-center border transition-colors ${
+                      language === l.code
+                        ? 'bg-[#722F37] text-white border-[#722F37]'
+                        : 'bg-white dark:bg-slate-800 text-[#292524] dark:text-slate-200 border-[#F3E8D2] dark:border-slate-700'
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Appearance in Mobile Drawer */}
+            <div className="pt-3 border-t border-[#F3E8D2] dark:border-slate-800 flex items-center justify-between px-4">
+              <span className="text-xs font-semibold text-[#766C66] dark:text-slate-400">Theme Appearance</span>
               <button
                 onClick={toggleDarkMode}
-                className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#F3E8D2] dark:bg-slate-800 text-xs font-semibold text-[#722F37] dark:text-amber-300"
+                className="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-[#F3E8D2] dark:bg-slate-800 text-xs font-semibold text-[#722F37] dark:text-amber-300 border border-[#722F37]/20 dark:border-slate-700"
               >
                 {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-[#722F37]" />}
                 <span>{darkMode ? "Light Mode" : "Dark Mode"}</span>

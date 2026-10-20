@@ -178,9 +178,9 @@ export const CampusMateModal = () => {
     <div
       className={`fixed z-50 transition-all duration-300 ${
         isExpanded
-          ? 'inset-4 sm:inset-10'
-          : 'bottom-4 right-4 sm:bottom-6 sm:right-6 w-[95vw] sm:w-[440px] h-[640px] max-h-[90vh]'
-      } flex flex-col bg-white rounded-3xl shadow-2xl border border-[#F3E8D2] overflow-hidden`}
+          ? 'inset-3 sm:inset-10'
+          : 'left-3 right-3 bottom-3 sm:left-auto sm:right-6 sm:bottom-6 w-auto sm:w-[440px] h-[600px] max-h-[88vh]'
+      } flex flex-col bg-white dark:bg-[#1E293B] rounded-3xl shadow-2xl border border-[#F3E8D2] dark:border-slate-700 overflow-hidden`}
     >
       {/* Modal Header */}
       <div className="bg-gradient-to-r from-[#4A1F27] to-[#722F37] p-4 text-white flex items-center justify-between border-b border-[#F3E8D2]/20">
